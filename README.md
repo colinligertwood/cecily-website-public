@@ -13,13 +13,14 @@ The website for the Cecily apps, Cecily Budget, Cecily Cards and Cecily Tasks, s
 
 ## How it's built
 
-Plain HTML and CSS, with no build step and no scripts beyond CSS animation. Open `index.html` in a browser to see it.
+Plain HTML and CSS, with no build step and no scripts. Open `index.html` in a browser to see it.
 
-- Each page is one file: its styles in a `<style>` block and the wordmark as inline SVG. The app icons are images in `icons/`, each on its tile, as the system draws them.
-- Headings use Silom, then `fonts/ChicagoFLF.woff`, then Geneva; body text uses Geneva, then Verdana.
-- The front page's monitor flips between a Budget, a Cards and a Tasks screen every five seconds, in CSS. Visitors who ask their system for reduced motion see the Budget screen, still.
-- The layout is drawn for 1440 pixels wide. Below 1380 pixels, rows side by side stack, and the margins narrow at 900 and 640 pixels, down to a phone.
+- Every page shares `style.css`. The wordmark, the objects and the pictures of the apps are inline SVG. The app icons, used on the news page, are images in `icons/`.
+- Pages are built like the icons: a tile of flat colour, one large object on it, and one pale detail. Each app has three colours, `--t` (tile), `--o` (object) and `--p` (pale), set by the class `budget`, `cards` or `tasks`. Everything else is white, ink and one light grey.
+- Headings and app names use Archivo Black, everything else Archivo, both in `fonts/`.
+- In browsers that support view transitions between pages, an app's tile grows into its page. Elsewhere, and for visitors who ask their system for reduced motion, the page changes as usual.
+- Below 720 pixels everything stacks into one column.
 
 ## Rights
 
-The site's words, pages and artwork, and the Cecily name, mark, wordmark and icons, belong to Colin Ligertwood, with all rights reserved: see `NOTICE`. ChicagoFLF is in the public domain: see `fonts/README.ChicagoFLF.txt`.
+The site's words, pages and artwork, and the Cecily name, wordmark and icons, belong to Colin Ligertwood, with all rights reserved: see `NOTICE`. Archivo and Archivo Black are under the SIL Open Font License: see `fonts/Archivo-OFL.txt` and `fonts/ArchivoBlack-OFL.txt`.

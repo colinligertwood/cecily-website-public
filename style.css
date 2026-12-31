@@ -1,0 +1,173 @@
+/* Every page is built like the icons: a tile of colour, one object, one pale detail. Flat throughout. */
+@font-face{font-family:Archivo;src:url('fonts/Archivo.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Archivo Black';src:url('fonts/ArchivoBlack.woff2') format('woff2');font-weight:400;font-display:swap}
+@view-transition{navigation:auto}
+
+:root{--ink:#1A1A1A;--white:#FFFFFF;--gutter:max(4vw, 20px);--u:min(1vw, 16px)}
+.budget{--t:#5CCB9E;--o:#014D36;--p:#C0F4DA}
+.cards{--t:#6AC2F3;--o:#073B9F;--p:#D5EEFF}
+.tasks{--t:#E7B019;--o:#7B2601;--p:#FFE8BC}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font:400 18px/1.55 Archivo, Helvetica, Arial, sans-serif;font-synthesis:none}
+h1,h2,h3,.name{font-family:'Archivo Black', Archivo, Helvetica, Arial, sans-serif;font-weight:400;text-wrap:balance;letter-spacing:-.018em}
+h2{font-size:clamp(32px, 4.4vw, 68px);line-height:1.02;letter-spacing:-.025em}
+h3{font-size:clamp(22px, 1.9vw, 28px);line-height:1.15}
+p,li{text-wrap:pretty}
+ul,ol{list-style:none}
+b{font-weight:700}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:4px}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+svg{display:block}
+.band{padding:clamp(56px, 7.5vw, 120px) var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Header: the name, then the apps, all from the left, so an object can come in from the right. */
+.head{position:relative;z-index:2;display:flex;align-items:center;gap:clamp(20px, 3.4vw, 52px);padding:26px var(--gutter) 0;color:var(--ink)}
+.head svg{height:36px;width:auto;margin-top:7px}
+.head nav{display:flex;gap:clamp(14px, 2vw, 30px);font-weight:700;font-size:17px}
+.head nav a{text-decoration-color:transparent}
+.head nav a:hover,.head nav a[aria-current]{text-decoration-color:currentColor}
+.head nav a[aria-current]{text-decoration-thickness:4px}
+
+/* The objects */
+.o{fill:var(--o)}.p{fill:var(--p)}
+.obj{position:absolute;overflow:visible;pointer-events:none}
+
+/* Home */
+.open{padding:clamp(40px, 5vw, 84px) var(--gutter) clamp(36px, 3.6vw, 60px)}
+.open h1{font-size:9.15vw;line-height:1.03;letter-spacing:-.035em;margin-left:-.03em}
+.open div{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 60px;margin-top:clamp(24px, 2.8vw, 48px)}
+.open p{font-size:clamp(19px, 1.65vw, 26px);line-height:1.4;max-width:31em}
+.open p+p{max-width:21em}
+
+/* A tile: the whole of it is the link. Its measurements follow its own width. */
+.tiles{display:grid;grid-template-columns:repeat(3, 1fr)}
+.tiles.two{grid-template-columns:repeat(2, 1fr)}
+.tile{position:relative;container-type:inline-size;overflow:hidden;background:var(--t);color:var(--o);text-decoration:none}
+.tile .in{position:relative;display:block;height:max(136cqw, 440px);padding:max(7cqw, 28px) var(--gutter)}
+.tile .name{display:block;font-size:max(7.2cqw, 28px);line-height:1}
+.tile .line{display:block;margin-top:.6em;max-width:60cqw;font-weight:700;font-size:max(4.4cqw, 18px);line-height:1.25;text-wrap:balance}
+.tile .obj{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile.budget .obj{width:76cqw;left:12cqw;bottom:-1px}
+.tile.cards .obj{width:98cqw;left:12cqw;bottom:12cqw}
+.tile.tasks .obj{width:100cqw;right:0;bottom:0}
+.tile:hover .name{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.14em}
+.tile.budget:hover .obj{transform:scale(1.04);transform-origin:50% 100%}
+.tile.cards:hover .obj{transform:translateX(-4cqw)}
+.tile.tasks:hover .obj{transform:translate(-2.6cqw, 2.6cqw)}
+.tile:focus-visible{outline-offset:-10px}
+
+.week{background:var(--ink);color:var(--white)}
+.week ol{display:grid;grid-template-columns:repeat(3, 1fr);gap:48px clamp(32px, 5vw, 88px);margin-top:clamp(36px, 4.4vw, 72px)}
+.week h3{color:var(--t);font-size:clamp(28px, 2.9vw, 46px);line-height:1.02;letter-spacing:-.022em;margin-bottom:.55em}
+
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(40px, 8vw, 140px);align-items:start}
+.pick p{margin-top:1.2em;max-width:30em}
+table{width:100%;border-collapse:collapse;font-size:clamp(18px, 1.5vw, 22px)}
+th{text-align:left;font-weight:700}
+thead th{font-size:16px;padding-bottom:14px}
+tbody th{font-family:'Archivo Black', Archivo, sans-serif;font-weight:400;letter-spacing:-.018em;font-size:clamp(20px, 2vw, 30px)}
+td,tbody th{padding:16px 0;line-height:1}
+td,thead th+th{width:21%}
+td i{display:block;width:26px;height:26px;background:var(--o)}
+
+.told{background:#F1F1F1;display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(40px, 8vw, 140px);align-items:baseline;padding-top:clamp(40px, 4.4vw, 68px);padding-bottom:clamp(40px, 4.4vw, 68px)}
+.told p+p{margin-top:1em}
+
+/* App pages */
+.poster{position:relative;overflow:hidden;background:var(--t);color:var(--o);min-height:calc(56*var(--u));display:flex;flex-direction:column}
+.say{position:relative;z-index:1;width:57vw;padding:clamp(40px, 5vw, 92px) 0 clamp(48px, 5vw, 84px) var(--gutter);margin-block:auto}
+.say .name{font-size:clamp(24px, 2.3vw, 38px);line-height:1}
+.say h1{font-size:clamp(42px, 6vw, 112px);line-height:.96;letter-spacing:-.032em;margin:.28em 0 .4em}
+.say p:not(.name){font-size:clamp(18px, 1.5vw, 24px);line-height:1.42;font-weight:500;max-width:25em}
+.say p:last-child{margin-top:1.1em;font-weight:700}
+.poster.budget .obj{width:calc(36*var(--u));right:4vw;bottom:-1px}
+.poster.cards .obj{width:calc(50*var(--u));right:calc(-12*var(--u));bottom:calc(9*var(--u))}
+.poster.tasks .obj{width:calc(43*var(--u));right:0;bottom:0}
+
+.how{background:var(--o);color:var(--p)}
+.how h2{color:var(--white)}
+.how .two{display:grid;grid-template-columns:minmax(0, 1.12fr) minmax(0, 1fr);gap:48px clamp(40px, 6vw, 110px);margin-top:clamp(36px, 4.4vw, 72px);align-items:center}
+.how svg{width:100%;height:auto}
+.how ol{display:grid;gap:clamp(28px, 3vw, 46px)}
+.how li{display:grid;grid-template-columns:clamp(44px, 4.6vw, 74px) 1fr}
+.how li::before{counter-increment:n;content:counter(n);font:400 clamp(40px, 4vw, 62px)/.86 'Archivo Black', Archivo, sans-serif;color:var(--t);grid-row:1 / 3}
+.how ol{counter-reset:n}
+.how h3{color:var(--white);margin-bottom:.35em}
+
+.does .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px, 4vw, 64px) clamp(40px, 8vw, 140px);margin-top:clamp(36px, 4.4vw, 72px)}
+.does h3{color:var(--o);margin-bottom:.4em}
+.does p{max-width:32em}
+
+.also{background:var(--p)}
+.also ul{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(40px, 8vw, 140px);margin-top:clamp(32px, 3.4vw, 56px);line-height:1.4}
+.also li,.row li{position:relative;padding-left:28px}
+.also li::before,.row li::before{content:"";position:absolute;left:0;top:.4em;width:12px;height:12px;background:var(--o, var(--ink))}
+
+/* The other two apps, side by side: wider than they are tall. */
+@media (min-width:721px){
+.two .tile .in{height:max(50cqw, 200px);padding:5cqw var(--gutter)}
+.two .tile .name{font-size:5cqw}
+.two .tile .line{font-size:max(2.9cqw, 17px);max-width:38cqw}
+.two .tile.budget .obj{width:38cqw;left:auto;right:6cqw}
+.two .tile.cards .obj{width:56cqw;left:54cqw;bottom:7cqw}
+.two .tile.tasks .obj{width:45cqw}
+}
+
+/* News and privacy */
+.plain h1{font-size:clamp(52px, 8.5vw, 150px);line-height:.96;letter-spacing:-.035em}
+.plain{padding:clamp(40px, 5vw, 84px) var(--gutter) clamp(56px, 7vw, 110px)}
+.plain>p{font-size:clamp(19px, 1.65vw, 26px);line-height:1.4;max-width:31em;margin-top:1em}
+.plain>p.when{font-size:16px}
+.rows{margin-top:clamp(48px, 6vw, 100px);display:grid;gap:clamp(40px, 4.4vw, 68px)}
+.row{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 2fr);gap:12px clamp(28px, 4vw, 64px);align-items:start}
+.row h2{font-size:clamp(24px, 2.2vw, 34px);line-height:1.1;letter-spacing:-.02em}
+.row .rel{display:flex;align-items:center;gap:18px}
+.row .rel img{width:60px;height:60px;flex:none}
+.row time{font-weight:700;padding-top:.3em}
+.row div>p,.row>p{max-width:38em}
+.row ul{display:grid;gap:10px;margin-top:18px;max-width:38em}
+.row li::before{width:10px;height:10px;top:.52em}
+
+.foot{background:var(--ink);color:var(--white);padding:clamp(40px, 4.4vw, 68px) var(--gutter);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 60px}
+.foot svg{height:clamp(54px, 6vw, 92px);width:auto}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;font-weight:700;font-size:17px}
+.foot nav a:not(:hover){text-decoration:none}
+.foot p{font-size:15px;margin-top:14px}
+
+@media (max-width:720px){
+body{font-size:17px}
+.head{justify-content:space-between;padding-top:18px}
+.head svg{height:32px}
+.head nav{font-size:16px}
+.open h1{font-size:12.6vw}
+.open div,.pick,.told,.week ol,.how .two,.does .grid,.also ul,.row{display:grid;grid-template-columns:minmax(0, 1fr)}
+.tiles,.tiles.two{grid-template-columns:1fr}
+.tile .in{height:124cqw}
+.tile.budget .obj{width:72cqw;left:14cqw}
+.tile.cards .obj{width:92cqw;left:14cqw;bottom:11cqw}
+.tile.tasks .obj{width:88cqw}
+.week ol{gap:40px}
+.poster{display:block}
+.say{width:auto;padding:36px var(--gutter) 0}
+.say h1{font-size:12.4vw}
+.poster::after{content:"";display:block}
+.poster.budget::after{height:92vw}
+.poster.cards::after{height:86vw}
+.poster.tasks::after{height:112vw}
+.poster.budget .obj{width:76vw;right:12vw}
+.poster.cards .obj{width:98vw;right:-10vw;bottom:9vw}
+.poster.tasks .obj{width:84vw}
+}
+@media (max-width:360px){
+.head{gap:14px}
+.head svg{height:28px}
+.head nav{gap:11px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+@view-transition{navigation:none}
+.tile .obj{transition:none}
+}
