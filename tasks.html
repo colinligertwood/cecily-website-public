@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cecily Tasks</title>
-<meta name="description" content="A clear head, and time for what matters. For Mac and iPhone.">
+<meta name="description" content="A clear head, and time for what matters. For Mac, with a companion for iPhone.">
 <meta name="theme-color" content="#E7B019">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -20,53 +20,67 @@
 <p class="name">Cecily Tasks</p>
 <h1>A clear head, and time for what matters.</h1>
 <p>Cecily Tasks holds everything that has your attention, so your head doesn’t have to. Write it down, decide what it is, and Cecily brings it back on the right day.</p>
-<p>Coming soon for Mac and iPhone.</p>
+<p>Coming soon for Mac, with a companion for iPhone.</p>
 </div>
 </section>
 <section class="band how tasks">
 <h2>Let your lists remember.</h2>
-<div class="two">
-<svg viewBox="48 42 264 186" role="img" aria-label="The Cecily Tasks agenda for the week: the hydro bill paid, and three things to come">
-<g font-family="Archivo, Helvetica, Arial, sans-serif">
-<rect x="48" y="42" width="264" height="186" fill="#FFFFFF"></rect>
-<rect x="48" y="42" width="264" height="26" fill="#E7B019"></rect>
-<text x="58" y="59" font-size="11.5" font-family="'Archivo Black', Archivo, Helvetica, Arial, sans-serif" fill="#7B2601">Cecily Tasks</text>
-<text x="58" y="86" font-size="12" font-family="'Archivo Black', Archivo, Helvetica, Arial, sans-serif" fill="#1A1A1A">Agenda</text>
-<text x="302" y="86" font-size="12" font-family="'Archivo Black', Archivo, Helvetica, Arial, sans-serif" fill="#1A1A1A" text-anchor="end">This week</text>
-<text x="58" y="104" font-size="10" font-weight="700" fill="#7B2601">Today</text>
-<text x="58" y="158" font-size="10" font-weight="700" fill="#7B2601">Saturday</text>
-<text x="58" y="196" font-size="10" font-weight="700" fill="#7B2601">Sunday</text>
-<rect x="58.5" y="112" width="9" height="9" fill="#7B2601"></rect>
-<text x="76" y="121" font-size="10.5" font-weight="500" fill="#5A5A5A" text-decoration="line-through">Pay the hydro bill</text>
-<rect x="59.25" y="129.75" width="7.5" height="7.5" fill="#FFFFFF" stroke="#7B2601" stroke-width="1.5"></rect>
-<text x="76" y="138" font-size="10.5" font-weight="500" fill="#1A1A1A">Book furnace service</text>
-<rect x="59.25" y="166.75" width="7.5" height="7.5" fill="#FFFFFF" stroke="#7B2601" stroke-width="1.5"></rect>
-<text x="76" y="175" font-size="10.5" font-weight="500" fill="#1A1A1A">Plant the garlic</text>
-<rect x="59.25" y="204.75" width="7.5" height="7.5" fill="#FFFFFF" stroke="#7B2601" stroke-width="1.5"></rect>
-<text x="76" y="213" font-size="10.5" font-weight="500" fill="#1A1A1A">Weekly review</text>
-</g>
-</svg>
-<ol>
-<li><h3>Capture</h3><p>Get it out of your head and into the Inbox, the moment it occurs to you.</p></li>
-<li><h3>Decide</h3><p>Give each item its place: an action, a person to wait on, someday, or reference, and a day if it has one.</p></li>
-<li><h3>Review</h3><p>Once a week, go through your lists and choose what comes next. Then let it go.</p></li>
+<ol class="steps">
+<li class="capture"><input class="sr" type="radio" name="step" id="capture" checked><svg class="drawing" viewBox="0 0 1600 1000" role="img" aria-label="A pencil writing “Call Mom due:fri”, and a slip saying “Call Mom” landing on Friday">
+<rect class="w" x="100" y="120" width="1520" height="330"/>
+<rect class="p" x="842" y="186" width="526" height="198"/>
+<text class="o big" x="150" y="334" font-size="136">Call Mom</text>
+<text class="o big" x="876" y="334" font-size="136">due:fri</text>
+<g class="from" style="--x:-1240px"><rect class="w" x="1400" y="120" width="1500" height="330"/><g transform="translate(1342 -104) scale(0.5)"><path class="o" d="M303 402 1120-415V223L622 721ZM227 609 262 590 434 762 415 797 116 908Z"/><path class="p" d="M303 402A119.5 119.5 0 0 1 462.5 561.5A119.5 119.5 0 0 1 622 721L415 797L227 609Z"/></g></g>
+<rect class="p" x="100" y="530" width="205" height="370"/><text class="o big" x="128" y="620" font-size="72">Mon</text>
+<rect class="p" x="325" y="530" width="205" height="370"/><text class="o big" x="353" y="620" font-size="72">Tue</text>
+<rect class="p" x="550" y="530" width="205" height="370"/><text class="o big" x="578" y="620" font-size="72">Wed</text>
+<rect class="p" x="775" y="530" width="205" height="370"/><text class="o big" x="803" y="620" font-size="72">Thu</text>
+<rect class="o" x="1000" y="530" width="500" height="370"/><text class="w big" x="1028" y="620" font-size="72">Fri</text>
+<g class="fade" style="--i:11"><g class="from" style="--y:-260px;--i:11"><rect class="w" x="1040" y="670" width="420" height="190"/><text class="o" x="1250" y="792" font-size="82" text-anchor="middle">Call Mom</text></g></g>
+</svg><div><h3><label for="capture">Capture</label></h3><p>Jot it down from anywhere on your Mac with a keyboard shortcut. Type “due:fri” or “!tomorrow” and it lands on the right day.</p></div></li>
+<li class="project"><input class="sr" type="radio" name="step" id="project"><svg class="drawing" viewBox="0 0 1600 1000" role="img" aria-label="Four slips, each in its place: “Call Mom” in Tasks, “Sam’s reply” in Waiting, “Learn piano” in Someday and “Wi-Fi code” in Notes">
+<g class="from" style="--x:534px;--y:-60px;--i:0"><g transform="rotate(-4 266 400)"><rect class="w" x="128" y="170" width="276" height="520"/><text class="o" x="266" y="290" font-size="84" text-anchor="middle">Call</text><text class="o" x="266" y="386" font-size="84" text-anchor="middle">Mom</text></g></g>
+<g class="from" style="--x:178px;--y:-60px;--i:4"><g transform="rotate(3 622 400)"><rect class="w" x="484" y="170" width="276" height="520"/><text class="o" x="622" y="290" font-size="84" text-anchor="middle">Sam’s</text><text class="o" x="622" y="386" font-size="84" text-anchor="middle">reply</text></g></g>
+<g class="from" style="--x:-178px;--y:-60px;--i:8"><g transform="rotate(-3 978 400)"><rect class="w" x="840" y="170" width="276" height="520"/><text class="o" x="978" y="290" font-size="84" text-anchor="middle">Learn</text><text class="o" x="978" y="386" font-size="84" text-anchor="middle">piano</text></g></g>
+<g class="from" style="--x:-534px;--y:-60px;--i:12"><g transform="rotate(4 1334 400)"><rect class="w" x="1196" y="170" width="276" height="520"/><text class="o" x="1334" y="290" font-size="84" text-anchor="middle">Wi-Fi</text><text class="o" x="1334" y="386" font-size="84" text-anchor="middle">code</text></g></g>
+<path fill="var(--t)" d="M431 560h26v440h-26zM787 560h26v440h-26zM1143 560h26v440h-26z"/>
+<path class="o" d="M100 560H186a80 80 0 0 0 160 0H432V1020H100z"/><text class="w" x="266" y="836" font-size="66" text-anchor="middle">Tasks</text>
+<path class="o" d="M456 560H542a80 80 0 0 0 160 0H788V1020H456z"/><text class="w" x="622" y="836" font-size="66" text-anchor="middle">Waiting</text>
+<path class="o" d="M812 560H898a80 80 0 0 0 160 0H1144V1020H812z"/><text class="w" x="978" y="836" font-size="66" text-anchor="middle">Someday</text>
+<path class="o" d="M1168 560H1254a80 80 0 0 0 160 0H1500V1020H1168z"/><text class="w" x="1334" y="836" font-size="66" text-anchor="middle">Notes</text>
+</svg><div><h3><label for="project">Decide</label></h3><p>Give each item its place: something to do, to wait for, for someday, or to keep. Bigger things become projects, with their notes and next steps together.</p></div></li>
+<li class="today"><input class="sr" type="radio" name="step" id="today"><svg class="drawing" viewBox="0 0 1600 1000" style="--x:-900px" role="img" aria-label="Friday: three things to do, the first of them done, beside the day’s two events, the dentist at 10:30 and a school play at 6:00">
+<g class="from" style="--i:0"><rect class="w" x="100" y="100" width="780" height="240"/><circle class="o" cx="210" cy="220" r="56"/><path d="M185.36 222.24l16.8 19.04 33.6 -39.2" fill="none" stroke="var(--white)" stroke-width="14.56"/><text class="o" x="314" y="250" font-size="90">Call Mom</text></g>
+<g class="from" style="--i:3"><rect class="w" x="100" y="380" width="780" height="240"/><circle cx="210" cy="500" r="50" fill="none" stroke="var(--o)" stroke-width="12"/><text class="o" x="314" y="530" font-size="90">Sam’s reply</text></g>
+<g class="from" style="--i:6"><rect class="w" x="100" y="660" width="780" height="240"/><circle cx="210" cy="780" r="50" fill="none" stroke="var(--o)" stroke-width="12"/><text class="o" x="314" y="810" font-size="90">Buy a gift</text></g>
+<rect class="o" x="920" y="100" width="580" height="800"/>
+<text class="w big" x="964" y="214" font-size="92">Friday</text>
+<g class="fade" style="--i:10"><rect class="p" x="964" y="270" width="492" height="240"/><text class="o big" x="996" y="370" font-size="82">10:30</text><text class="o" x="996" y="456" font-size="72">Dentist</text></g>
+<g class="fade" style="--i:14"><rect class="p" x="964" y="590" width="492" height="270"/><text class="o big" x="996" y="690" font-size="82">6:00</text><text class="o" x="996" y="776" font-size="72">School play</text></g>
+</svg><div><h3><label for="today">See your day</label></h3><p>What’s due, what’s planned and who to follow up with, alongside your calendar’s events.</p></div></li>
+<li class="review"><input class="sr" type="radio" name="step" id="review"><svg class="drawing" viewBox="0 0 1600 1000" role="img" aria-label="A page with five lists, Inbox, Agenda, Tasks, Waiting and Someday, and a pencil ticking off the last of them">
+<rect class="w" x="100" y="80" width="900" height="940"/>
+<text class="o big" x="160" y="214" font-size="96">Inbox</text><circle cx="890" cy="180" r="48" fill="none" stroke="var(--o)" stroke-width="12"/><g class="fade" style="--i:0"><circle class="o" cx="890" cy="180" r="54"/><path d="M866.24 182.16l16.2 18.36 32.4 -37.8" fill="none" stroke="var(--white)" stroke-width="14.04"/></g>
+<text class="o big" x="160" y="379" font-size="96">Agenda</text><circle cx="890" cy="345" r="48" fill="none" stroke="var(--o)" stroke-width="12"/><g class="fade" style="--i:3"><circle class="o" cx="890" cy="345" r="54"/><path d="M866.24 347.16l16.2 18.36 32.4 -37.8" fill="none" stroke="var(--white)" stroke-width="14.04"/></g>
+<text class="o big" x="160" y="544" font-size="96">Tasks</text><circle cx="890" cy="510" r="48" fill="none" stroke="var(--o)" stroke-width="12"/><g class="fade" style="--i:6"><circle class="o" cx="890" cy="510" r="54"/><path d="M866.24 512.16l16.2 18.36 32.4 -37.8" fill="none" stroke="var(--white)" stroke-width="14.04"/></g>
+<text class="o big" x="160" y="709" font-size="96">Waiting</text><circle cx="890" cy="675" r="48" fill="none" stroke="var(--o)" stroke-width="12"/><g class="fade" style="--i:9"><circle class="o" cx="890" cy="675" r="54"/><path d="M866.24 677.16l16.2 18.36 32.4 -37.8" fill="none" stroke="var(--white)" stroke-width="14.04"/></g>
+<text class="o big" x="160" y="874" font-size="96">Someday</text><circle cx="890" cy="840" r="48" fill="none" stroke="var(--o)" stroke-width="12"/><g class="fade" style="--i:16"><circle class="o" cx="890" cy="840" r="54"/><path d="M866.24 842.16l16.2 18.36 32.4 -37.8" fill="none" stroke="var(--white)" stroke-width="14.04"/></g>
+<g class="from" style="--x:760px;--y:-760px;--i:6"><g transform="translate(861.4 96.2) scale(0.85)"><path class="o" d="M303 402 1120-415V223L622 721ZM227 609 262 590 434 762 415 797 116 908Z"/><path class="p" d="M303 402A119.5 119.5 0 0 1 462.5 561.5A119.5 119.5 0 0 1 622 721L415 797L227 609Z"/></g></g>
+</svg><div><h3><label for="review">Review</label></h3><p>Once a week, Cecily walks you through your lists, one at a time, and shows what hasn’t moved in two weeks. Then let it go.</p></div></li>
 </ol>
-</div>
 </section>
-<section class="band does tasks">
-<h2>What it does for you.</h2>
-<div class="grid">
-<div><h3>Capture it in a moment.</h3><p>Jot something down from anywhere on your Mac with a keyboard shortcut, or share a link or file from any app. Type “fri” or “tomorrow” and it lands on the right day.</p></div>
-<div><h3>An Inbox for deciding.</h3><p>What you capture waits in the Inbox until you decide what it is: something to do, something to wait for, something for someday, or something to keep.</p></div>
-<div><h3>The right day, every day.</h3><p>Agenda lays out today, the next six days, next week and the months ahead, with your calendar’s events alongside.</p></div>
-<div><h3>A weekly review, step by step.</h3><p>Cecily walks you through your lists each week, one at a time, and shows the actions that haven’t moved in two weeks.</p></div>
-<div><h3>Waiting, with follow-ups.</h3><p>Keep track of what others owe you, by person, with a follow-up date and a notification when it comes round.</p></div>
-<div><h3>Projects, one step at a time.</h3><p>Break a task into subtasks, and Cecily points out any project with no next step.</p></div>
-</div>
+<section class="band window tasks">
+<h2>The whole day, on one page.</h2>
+<p>With a companion for iPhone. Jot things down wherever you are, and keep your day and your lists in your pocket. It all syncs through iCloud.</p>
+<div><img style="--wide:1.5645" src="pictures/tasks-window.avif" width="2400" height="1534" alt="Cecily Tasks on a Mac: what there is to do today, beside the month and the day’s events" loading="lazy"><img class="phone" src="pictures/tasks-iphone.avif" width="1000" height="2172" alt="Cecily Tasks on iPhone: today’s events, and what there is to do" loading="lazy"></div>
 </section>
 <section class="band also tasks">
 <h2>Also in Cecily Tasks.</h2>
 <ul>
+<li>Keep track of what others owe you, with a notification when it’s time to follow up.</li>
+<li>Share a link or a file from any app.</li>
+<li>Projects with no next step, pointed out.</li>
 <li>Actions grouped by where or how you’ll do them, and filtered by the time and energy you have.</li>
 <li>Notifications at the time you set, and on due and follow-up days.</li>
 <li>Meeting notes with the things to raise, beside the calendar event.</li>
@@ -76,7 +90,6 @@
 <li>Hide anything until the day it matters.</li>
 <li>Undo for every decision.</li>
 <li>Export to Markdown at any time.</li>
-<li>Syncs between your Mac and iPhone through iCloud.</li>
 </ul>
 </section>
 <nav class="tiles two" aria-label="Also from Cecily">
