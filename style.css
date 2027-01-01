@@ -50,7 +50,7 @@ svg{display:block}
 .tile .in{position:relative;display:block;height:max(136cqw, 440px);padding:max(7cqw, 28px) var(--gutter)}
 .tile .name{display:block;font-size:max(7.2cqw, 28px);line-height:1}
 .tile .line{display:block;margin-top:.6em;max-width:60cqw;font-weight:700;font-size:max(4.4cqw, 18px);line-height:1.25;text-wrap:balance}
-.tile .obj{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.tile .obj{transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .tile.budget .obj{width:76cqw;left:12cqw;bottom:-1px}
 .tile.cards .obj{width:98cqw;left:12cqw;bottom:12cqw}
 .tile.tasks .obj{width:100cqw;right:0;bottom:0}
@@ -59,6 +59,18 @@ svg{display:block}
 .tile.cards:hover .obj{transform:translateX(-4cqw)}
 .tile.tasks:hover .obj{transform:translate(-2.6cqw, 2.6cqw)}
 .tile:focus-visible{outline-offset:-10px}
+
+/* From page to page: the page fades, and an app's object slides in: the house rises from the foot of its poster, the
+   card comes from the right, and the pencil along its own length. */
+::view-transition-old(*),::view-transition-new(*){animation-duration:.2s;animation-timing-function:ease}
+::view-transition-new(.lead){animation:lead-fade .15s ease both, lead-in .75s cubic-bezier(.3,.7,.2,1) both}
+.poster .obj{view-transition-class:lead}
+::view-transition-image-pair(budget-object){clip-path:inset(0)}
+::view-transition-new(budget-object){--from:0 60%}
+::view-transition-new(cards-object){--from:60% 0}
+::view-transition-new(tasks-object){--from:40% -40%}
+@keyframes lead-fade{from{opacity:0}}
+@keyframes lead-in{from{translate:var(--from)}}
 
 .week{background:var(--ink);color:var(--white)}
 .week ol{display:grid;grid-template-columns:repeat(3, 1fr);gap:48px clamp(32px, 5vw, 88px);margin-top:clamp(36px, 4.4vw, 72px)}
