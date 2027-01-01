@@ -51,11 +51,11 @@ svg{display:block}
 .tile .name{display:block;font-size:max(7.2cqw, 28px);line-height:1}
 .tile .line{display:block;margin-top:.6em;max-width:60cqw;font-weight:700;font-size:max(4.4cqw, 18px);line-height:1.25;text-wrap:balance}
 .tile .obj{transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
-.tile.budget .obj{width:76cqw;left:12cqw;bottom:-1px}
+.tile.budget .obj{width:76cqw;left:12cqw;bottom:-1px;transform-origin:50% 100%}
 .tile.cards .obj{width:98cqw;left:12cqw;bottom:12cqw}
 .tile.tasks .obj{width:100cqw;right:0;bottom:0}
 .tile:hover .name{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.14em}
-.tile.budget:hover .obj{transform:scale(1.04);transform-origin:50% 100%}
+.tile.budget:hover .obj{transform:scale(1.04)}
 .tile.cards:hover .obj{transform:translateX(-4cqw)}
 .tile.tasks:hover .obj{transform:translate(-2.6cqw, 2.6cqw)}
 .tile:focus-visible{outline-offset:-10px}
