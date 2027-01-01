@@ -63,12 +63,13 @@ svg{display:block}
 .tile{position:relative;container-type:inline-size;overflow:hidden;background:var(--t);color:var(--o);text-decoration:none}
 .tile .in{position:relative;display:block;height:max(100cqw, 380px);padding:max(7cqw, 28px) var(--gutter)}
 .tile .name{display:block;font-size:max(7.2cqw, 28px);line-height:1}
-.tile .line{display:block;margin-top:.6em;max-width:60cqw;font-weight:700;font-size:max(4.4cqw, 18px);line-height:1.25;text-wrap:balance}
+.tile .line{display:block;margin-top:.6em;font-weight:700;font-size:max(4.4cqw, 18px);line-height:1.25;text-wrap:balance}
 .tile .where{display:block;margin-top:.5em;font-weight:500;font-size:max(3.7cqw, 16px);line-height:1.25}
 .tile .obj{transition:transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform}
 .tile.budget .obj{width:60cqw;left:20cqw;bottom:-1px;transform-origin:50% 100%}
 .tile.cards .obj{width:78cqw;left:34cqw;bottom:6cqw}
 .tile.tasks .obj{width:80cqw;right:0;bottom:0}
+.tile.tasks .line{max-width:60cqw}
 .tile:hover .name{text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.14em}
 .tile.budget:hover .obj{transform:scale(1.04)}
 .tile.cards:hover .obj{transform:translateX(-4cqw)}
@@ -151,6 +152,7 @@ svg{display:block}
 .two .tile .line{font-size:max(2.9cqw, 17px);max-width:38cqw}
 .two .tile.budget .obj{width:38cqw;left:auto;right:6cqw}
 .two .tile.cards .obj{width:56cqw;left:54cqw;bottom:7cqw}
+.two .tile.cards .line{max-width:calc(53cqw - var(--gutter))}
 .two .tile.tasks .obj{width:45cqw}
 }
 
